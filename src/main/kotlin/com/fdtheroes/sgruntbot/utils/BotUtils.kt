@@ -199,7 +199,7 @@ class BotUtils(private val botConfig: BotConfig, private val jsonMapper: JsonMap
     }
 
     private fun photo(caption: String, photo: InputFile) {
-        telegramClient.execute(
+        telegramClient.executeWithResult(
             SendPhoto(botConfig.chatId, photo).apply {
                 this.parseMode = ParseMode.HTML
                 this.caption = caption
@@ -209,7 +209,7 @@ class BotUtils(private val botConfig: BotConfig, private val jsonMapper: JsonMap
 
     private fun rispondiPhoto(message: Message, caption: String, photo: InputFile) {
         sgruntyScrive(message.chatId.toString(), ActionType.UPLOAD_PHOTO)
-        telegramClient.execute(
+        telegramClient.executeWithResult(
             SendPhoto(message.chatId.toString(), photo).apply {
                 this.replyToMessageId = message.messageId
                 this.parseMode = ParseMode.HTML
@@ -219,20 +219,20 @@ class BotUtils(private val botConfig: BotConfig, private val jsonMapper: JsonMap
     }
 
     private fun audio(audio: InputFile) {
-        telegramClient.execute(
+        telegramClient.executeWithResult(
             SendAudio(botConfig.chatId, audio)
         )
     }
 
     private fun document(document: InputFile) {
-        telegramClient.execute(
+        telegramClient.executeWithResult(
             SendDocument(botConfig.chatId, document)
         )
     }
 
     private fun rispondiAudio(message: Message, audio: InputFile, thumbnail: InputFile? = null) {
         sgruntyScrive(message.chatId.toString(), ActionType.UPLOAD_VOICE)
-        telegramClient.execute(
+        telegramClient.executeWithResult(
             SendAudio(message.chatId.toString(), audio).apply {
                 this.replyToMessageId = message.messageId
                 this.thumbnail = thumbnail
@@ -242,7 +242,7 @@ class BotUtils(private val botConfig: BotConfig, private val jsonMapper: JsonMap
 
     private fun rispondiDocument(message: Message, document: InputFile, thumbnail: InputFile? = null) {
         sgruntyScrive(message.chatId.toString(), ActionType.UPLOAD_DOCUMENT)
-        telegramClient.execute(
+        telegramClient.executeWithResult(
             SendDocument(message.chatId.toString(), document).apply {
                 this.replyToMessageId = message.messageId
                 this.thumbnail = thumbnail

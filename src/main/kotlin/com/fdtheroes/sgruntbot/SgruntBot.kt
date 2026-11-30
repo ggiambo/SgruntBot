@@ -11,11 +11,10 @@ import kotlinx.coroutines.*
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
 import org.telegram.telegrambots.longpolling.TelegramBotsLongPollingApplication
-import org.telegram.telegrambots.longpolling.util.LongPollingSingleThreadUpdateConsumer
+import org.telegram.telegrambots.longpolling.util.DefaultLongPollingUpdateConsumer
 import org.telegram.telegrambots.meta.api.objects.Update
 import java.time.LocalDateTime
 import kotlin.random.Random
-
 
 @Service
 class SgruntBot(
@@ -24,7 +23,7 @@ class SgruntBot(
     private val botUtils: BotUtils,
     private val gitUtils: IGitUtils,
     private val nameValuePairRepository: NameValuePairRepository,
-) : LongPollingSingleThreadUpdateConsumer {
+) : DefaultLongPollingUpdateConsumer() {
 
     private val log = LoggerFactory.getLogger(this.javaClass)
     private val lastAuthorRegex = Regex("^!last$", RegexOption.IGNORE_CASE)
