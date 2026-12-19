@@ -13,7 +13,7 @@ class CleanupScommessina(
     private val botUtils: BotUtils,
 ) : Cleanup {
 
-    private val dateFormat = DateTimeFormatter.ofPattern("dd.MM.YYYY")
+    private val dateFormat = DateTimeFormatter.ofPattern("dd.MM.yyyy")
 
     override fun doCleanup() {
         deleteExpiredScommessine()
